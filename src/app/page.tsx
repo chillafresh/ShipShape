@@ -8,11 +8,13 @@ import AppLogo from "@/components/app-logo";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 
-export default function LoginPage() {
+export default function AuthPage() {
   const router = useRouter();
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
+    // In a real app, you would handle authentication here.
+    // For this prototype, we'll navigate directly to the dashboard.
     router.push("/dashboard");
   };
 
