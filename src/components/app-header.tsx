@@ -26,7 +26,7 @@ export default function AppHeader({ className }: AppHeaderProps) {
           <div className="size-10">
             <AppLogo />
           </div>
-          <h1 className="text-2xl font-bold font-headline text-primary-foreground">ShipShape</h1>
+          <h1 className="text-2xl font-bold font-headline text-primary">ShipShape</h1>
         </Link>
         <div className="flex items-center gap-4">
           <Select value={language} onValueChange={setLanguage}>
