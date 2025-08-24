@@ -11,6 +11,7 @@ export default function Dashboard() {
     { href: "/receive?program=Sam's", label: "Receive Sam's" },
     { href: "/receive?program=Amazon", label: "Receive Amazon" },
     { href: "/line-admin", label: "Device/Line Admin" },
+    { href: "/reconciliation", label: "Reconciliation" },
   ];
 
   return (
