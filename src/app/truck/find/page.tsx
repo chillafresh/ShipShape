@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import Link from "next/link";
 
 export default function FindTruckPage() {
     const demoResults = [
@@ -78,16 +78,9 @@ export default function FindTruckPage() {
                             <TableCell>{truck.vendor}</TableCell>
                             <TableCell>{truck.program}</TableCell>
                             <TableCell className="text-right">
-                               <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Button variant="outline" size="sm" disabled>View</Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>Viewing truck details is coming soon.</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                               </TooltipProvider>
+                               <Button variant="outline" size="sm" asChild>
+                                <Link href={`/truck/${truck.id}`}>View</Link>
+                               </Button>
                             </TableCell>
                         </TableRow>
                         ))}
