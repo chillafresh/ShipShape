@@ -25,7 +25,7 @@ export default function AppHeader() {
         </Link>
         <div className="flex items-center gap-4">
           <Select value={language} onValueChange={setLanguage}>
-            <SelectTrigger className="w-[80px]">
+            <SelectTrigger className="w-[120px]">
               <SelectValue placeholder="Lang" />
             </SelectTrigger>
             <SelectContent>
