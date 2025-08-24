@@ -10,7 +10,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CheckCircle, MonitorSmartphone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
-const LINES = ["Line A", "Line B", "Line C", "Line D", "Line E"];
+const LINES = [
+    { value: "Line A", label: "Line A - Create Truck" },
+    { value: "Line B", label: "Line B - Find Truck" },
+    { value: "Line C", label: "Line C - Receive Target" },
+    { value: "Line D", label: "Line D - Receive Sam's" },
+    { value: "Line E", label: "Line E - Receive Amazon" },
+];
 const PROGRAMS = ["Target", "Amazon", "Sam's Club", "Walmart", "Dollar General"];
 
 export default function LineAdminPage() {
@@ -58,6 +64,10 @@ export default function LineAdminPage() {
     setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 3000);
   };
+  
+  const getLineLabel = (value: string) => {
+    return LINES.find(line => line.value === value)?.label || value;
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -85,7 +95,7 @@ export default function LineAdminPage() {
                   <CheckCircle className="h-4 w-4 !text-green-800" />
                   <AlertTitle>Settings Saved!</AlertTitle>
                   <AlertDescription>
-                    This device is now bound to {savedSettings?.line} with default program {savedSettings?.program}.
+                    This device is now bound to {getLineLabel(savedSettings?.line || '')} with default program {savedSettings?.program}.
                   </AlertDescription>
                 </Alert>
               )}
@@ -98,7 +108,7 @@ export default function LineAdminPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {LINES.map((line) => (
-                      <SelectItem key={line} value={line}>{line}</SelectItem>
+                      <SelectItem key={line.value} value={line.value}>{line.label}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
