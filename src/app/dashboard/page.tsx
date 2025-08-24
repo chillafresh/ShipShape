@@ -10,6 +10,7 @@ export default function Dashboard() {
     { href: "/receive?program=Target", label: "Receive Target" },
     { href: "/receive?program=Sam's", label: "Receive Sam's" },
     { href: "/receive?program=Amazon", label: "Receive Amazon" },
+    { href: "/line-admin", label: "Line E Admin" },
   ];
 
   return (
@@ -22,7 +23,7 @@ export default function Dashboard() {
               <CardTitle className="font-headline">Main Menu</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {menuItems.map((item) => (
                   <Button key={item.href} asChild className="h-24 text-lg font-semibold">
                     <Link href={item.href}>{item.label}</Link>
