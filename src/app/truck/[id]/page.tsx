@@ -2,6 +2,8 @@ import AppHeader from "@/components/app-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function TruckDetailsPage({ params }: { params: { id: string } }) {
   // In a real app, you would fetch this data from a server based on the params.id
@@ -63,6 +65,7 @@ export default function TruckDetailsPage({ params }: { params: { id: string } })
                     <TableHead>Item ID</TableHead>
                     <TableHead>Credit Reason</TableHead>
                     <TableHead>Condition</TableHead>
+                    <TableHead className="text-right">Action</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -71,6 +74,11 @@ export default function TruckDetailsPage({ params }: { params: { id: string } })
                       <TableCell className="font-medium font-code">{item.id}</TableCell>
                       <TableCell>{item.credit}</TableCell>
                       <TableCell>{item.condition}</TableCell>
+                      <TableCell className="text-right">
+                         <Button variant="outline" size="sm" asChild>
+                           <Link href={`/truck/${truckDetails.id}/item/${item.id}`}>View</Link>
+                         </Button>
+                      </TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
