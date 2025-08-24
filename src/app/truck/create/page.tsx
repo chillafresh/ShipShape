@@ -1,0 +1,76 @@
+"use client";
+
+import AppHeader from "@/components/app-header";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useRouter } from "next/navigation";
+import type { FormEvent } from "react";
+
+export default function CreateTruckPage() {
+  const router = useRouter();
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    // In a real app, this would come from the server response
+    const newTruckId = `TRUCK${Math.floor(Math.random() * 90000) + 10000}`;
+    router.push(`/truck/created/${newTruckId}`);
+  };
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <AppHeader />
+      <main className="flex-1">
+        <div className="container max-w-2xl py-8 mx-auto">
+          <Card>
+            <CardHeader>
+              <CardTitle className="font-headline">Create Truck</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="vendor">Vendor</Label>
+                    <Input id="vendor" placeholder="e.g., Vendor A" required />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="program">Program</Label>
+                     <Select required>
+                      <SelectTrigger id="program">
+                        <SelectValue placeholder="Select a program" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="target">Target</SelectItem>
+                        <SelectItem value="amazon">Amazon</SelectItem>
+                        <SelectItem value="sams">Sam's Club</SelectItem>
+                        <SelectItem value="walmart">Walmart</SelectItem>
+                        <SelectItem value="dg">Dollar General</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="site">Site</Label>
+                    <Input id="site" placeholder="e.g., Site 1" required />
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="bol">BOL</Label>
+                    <Input id="bol" placeholder="Bill of Lading #" required />
+                  </div>
+                   <div className="space-y-2">
+                    <Label htmlFor="po">PO</Label>
+                    <Input id="po" placeholder="Purchase Order #" />
+                  </div>
+                </div>
+                <div className="flex justify-end">
+                  <Button type="submit">Create</Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+    </div>
+  );
+}
