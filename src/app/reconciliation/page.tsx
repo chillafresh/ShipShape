@@ -78,7 +78,7 @@ export default function ReconciliationPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <AppHeader />
+      <AppHeader className="bg-teal-600" />
       <main className="flex-1">
         <div className="container max-w-5xl py-8 mx-auto space-y-8">
             <Card>

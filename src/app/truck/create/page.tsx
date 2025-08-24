@@ -21,7 +21,7 @@ export default function CreateTruckPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <AppHeader />
+      <AppHeader className="bg-blue-600" />
       <main className="flex-1">
         <div className="container max-w-2xl py-8 mx-auto">
           <Card>

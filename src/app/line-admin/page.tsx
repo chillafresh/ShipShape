@@ -61,7 +61,7 @@ export default function LineAdminPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <AppHeader />
+      <AppHeader className="bg-pink-600" />
       <main className="flex-1">
         <div className="container max-w-2xl py-8 mx-auto">
           <Card>

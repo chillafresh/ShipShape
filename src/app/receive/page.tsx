@@ -25,7 +25,7 @@ function ReceivePageContent() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <AppHeader />
+      <AppHeader className="bg-purple-600" />
       <main className="flex items-center justify-center flex-1">
         <div className="container max-w-md py-8 mx-auto">
           <Card>

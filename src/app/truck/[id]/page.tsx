@@ -25,7 +25,7 @@ export default function TruckDetailsPage({ params }: { params: { id: string } })
 
   return (
     <div className="flex flex-col min-h-screen">
-      <AppHeader />
+      <AppHeader className="bg-indigo-600" />
       <main className="flex-1">
         <div className="container max-w-4xl py-8 mx-auto space-y-8">
           <Card>
