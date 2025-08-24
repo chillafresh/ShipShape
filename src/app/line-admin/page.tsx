@@ -66,7 +66,7 @@ export default function LineAdminPage() {
         <div className="container max-w-2xl py-8 mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Line & Device Admin</CardTitle>
+              <CardTitle className="font-headline">Device/Line Admin</CardTitle>
               <CardDescription>Bind this device to a line and set its default program.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
