@@ -14,13 +14,15 @@ import { Button } from "@/components/ui/button";
 import AuthModal from "./auth-modal";
 import { cn } from "@/lib/utils";
 import { LockOpen } from "lucide-react";
+import { useI18n } from "@/context/i18n-context";
+import type { Language } from "@/context/i18n-context";
 
 interface AppHeaderProps {
   className?: string;
 }
 
 export default function AppHeader({ className }: AppHeaderProps) {
-  const [language, setLanguage] = useState("en");
+  const { language, setLanguage, t } = useI18n();
   const [isBound, setIsBound] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
 
@@ -45,10 +47,13 @@ export default function AppHeader({ className }: AppHeaderProps) {
     setIsAuthModalOpen(false);
     localStorage.removeItem("shipshape_device_line");
     localStorage.removeItem("shipshape_device_program");
-    // Trigger a storage event and reload to ensure state is fresh across all components
     window.dispatchEvent(new Event('storage')); 
     window.location.reload();
   };
+  
+  const handleLanguageChange = (value: string) => {
+    setLanguage(value as Language);
+  }
 
   return (
     <>
@@ -64,10 +69,10 @@ export default function AppHeader({ className }: AppHeaderProps) {
             {isBound && (
               <Button variant="outline" onClick={() => setIsAuthModalOpen(true)}>
                 <LockOpen className="mr-2" />
-                Disable Lockdown
+                {t('disableLockdown')}
               </Button>
             )}
-            <Select value={language} onValueChange={setLanguage}>
+            <Select value={language} onValueChange={handleLanguageChange}>
               <SelectTrigger className="w-[120px]">
                 <SelectValue placeholder="Lang" />
               </SelectTrigger>

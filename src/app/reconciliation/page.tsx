@@ -14,9 +14,11 @@ import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 import type { DateRange } from "react-day-picker";
 import * as XLSX from "xlsx";
+import { useI18n } from "@/context/i18n-context";
 
 
 export default function ReconciliationPage() {
+    const { t } = useI18n();
     const demoShipments = [
         { id: "TRUCK12345", date: "08/22/2024", items: 150, credits: 12 },
         { id: "TRUCK88888", date: "08/22/2024", items: 230, credits: 5 },
@@ -40,39 +42,34 @@ export default function ReconciliationPage() {
     }
 
     const handleDownloadReport = () => {
-        // Mock data for the report based on selected shipments
         const selectedShipments = demoShipments.filter(s => selected.includes(s.id));
         
         const reportData = selectedShipments.flatMap(shipment => 
-            Array.from({ length: 5 }, (_, i) => ({ // Generate 5 dummy items per shipment
-                "Truck ID": shipment.id,
-                "Item LP": `LP${Math.floor(Math.random() * 900000) + 100000}`,
-                "Credit Reason": i % 3 === 0 ? "Broken" : "No Credit",
-                "Condition": i % 3 === 0 ? "Used - Fair" : "New",
-                "Notes": i % 3 === 0 ? "Item visibly damaged during transit." : "",
+            Array.from({ length: 5 }, (_, i) => ({
+                [t('truckId')]: shipment.id,
+                [t('itemLP')]: `LP${Math.floor(Math.random() * 900000) + 100000}`,
+                [t('creditReason')]: i % 3 === 0 ? t('broken') : t('noCredit'),
+                [t('condition')]: i % 3 === 0 ? t('usedFair') : t('new'),
+                [t('notes')]: i % 3 === 0 ? t('itemDamagedInTransit') : "",
             }))
         );
 
         const summaryData = selectedShipments.map(shipment => ({
-            "Truck ID": shipment.id,
-            "Date": shipment.date,
-            "Total Items": shipment.items,
-            "Total Credits": shipment.credits
+            [t('truckId')]: shipment.id,
+            [t('date')]: shipment.date,
+            [t('totalItems')]: shipment.items,
+            [t('totalCredits')]: shipment.credits
         }));
 
-        // Create worksheets
         const reportWs = XLSX.utils.json_to_sheet(reportData);
         const summaryWs = XLSX.utils.json_to_sheet(summaryData);
 
-        // Create a new workbook
         const wb = XLSX.utils.book_new();
 
-        // Append worksheets to the workbook
-        XLSX.utils.book_append_sheet(wb, reportWs, "Manifest Details");
-        XLSX.utils.book_append_sheet(wb, summaryWs, "Credits Summary");
+        XLSX.utils.book_append_sheet(wb, reportWs, t('manifestDetails'));
+        XLSX.utils.book_append_sheet(wb, summaryWs, t('creditsSummary'));
 
-        // Generate XLSX file and trigger download
-        XLSX.writeFile(wb, "Reconciliation_Report.xlsx");
+        XLSX.writeFile(wb, `${t('reconciliationReport')}.xlsx`);
     };
 
 
@@ -83,14 +80,14 @@ export default function ReconciliationPage() {
         <div className="container max-w-5xl py-8 mx-auto space-y-8">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline">Reconciliation & Exports</CardTitle>
-                    <CardDescription>Produce credit packets for submission.</CardDescription>
+                    <CardTitle className="font-headline">{t('reconciliationAndExports')}</CardTitle>
+                    <CardDescription>{t('produceCreditPackets')}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-col sm:flex-row gap-4">
                     <div className="flex-1">
                         <Select>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a program" />
+                            <SelectValue placeholder={t('selectAProgram')} />
                           </SelectTrigger>
                           <SelectContent>
                             <SelectItem value="target">Target</SelectItem>
@@ -121,7 +118,7 @@ export default function ReconciliationPage() {
                                     format(date.from, "LLL dd, y")
                                   )
                                 ) : (
-                                  <span>Pick a date range</span>
+                                  <span>{t('pickADateRange')}</span>
                                 )}
                               </Button>
                             </PopoverTrigger>
@@ -137,26 +134,26 @@ export default function ReconciliationPage() {
                             </PopoverContent>
                           </Popover>
                     </div>
-                    <Button>Load Shipments</Button>
+                    <Button>{t('loadShipments')}</Button>
                 </CardContent>
             </Card>
 
             <Card>
                 <CardHeader className="flex flex-row items-center justify-between">
                     <div>
-                        <CardTitle className="font-headline">Shipments</CardTitle>
-                        <CardDescription>{selected.length} of {demoShipments.length} selected.</CardDescription>
+                        <CardTitle className="font-headline">{t('shipments')}</CardTitle>
+                        <CardDescription>{selected.length} {t('of')} {demoShipments.length} {t('selected')}.</CardDescription>
                     </div>
                     <div className="flex gap-2">
                         <Button variant="outline" disabled={selected.length === 0}>
-                            <Download className="mr-2"/> Download Photos ZIP
+                            <Download className="mr-2"/> {t('downloadPhotosZIP')}
                         </Button>
                         <Button 
                             variant="outline" 
                             disabled={selected.length === 0}
                             onClick={handleDownloadReport}
                         >
-                           <Download className="mr-2"/> Download Report (XLSX)
+                           <Download className="mr-2"/> {t('downloadReportXLSX')}
                         </Button>
                     </div>
                 </CardHeader>
@@ -170,10 +167,10 @@ export default function ReconciliationPage() {
                                         onCheckedChange={handleSelectAll}
                                     />
                                 </TableHead>
-                                <TableHead>Truck ID</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead>Items</TableHead>
-                                <TableHead>Credits</TableHead>
+                                <TableHead>{t('truckId')}</TableHead>
+                                <TableHead>{t('date')}</TableHead>
+                                <TableHead>{t('items')}</TableHead>
+                                <TableHead>{t('credits')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>

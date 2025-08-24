@@ -8,11 +8,13 @@ import { Label } from "@/components/ui/label";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import { Suspense } from "react";
+import { I18nProvider, useI18n } from "@/context/i18n-context";
 
 function ReceivePageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const program = searchParams.get("program") || "Unknown Program";
+  const { t } = useI18n();
+  const program = searchParams.get("program") || t('unknownProgram');
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -30,16 +32,16 @@ function ReceivePageContent() {
         <div className="container max-w-md py-8 mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Receive ({program})</CardTitle>
-              <CardDescription>Scan or type the Truck ID to begin receiving items.</CardDescription>
+              <CardTitle className="font-headline">{t('receive')} ({program})</CardTitle>
+              <CardDescription>{t('scanOrTypeTruckId')}</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="flex items-end gap-2">
                 <div className="flex-1 space-y-2">
-                  <Label htmlFor="truckId">Truck ID</Label>
-                  <Input name="truckId" id="truckId" placeholder="Scan or type..." autoFocus required />
+                  <Label htmlFor="truckId">{t('truckId')}</Label>
+                  <Input name="truckId" id="truckId" placeholder={t('scanOrType')} autoFocus required />
                 </div>
-                <Button type="submit">Continue</Button>
+                <Button type="submit">{t('continue')}</Button>
               </form>
             </CardContent>
           </Card>
@@ -49,10 +51,18 @@ function ReceivePageContent() {
   );
 }
 
+function ReceivePageWithProvider() {
+    return (
+        <I18nProvider>
+            <ReceivePageContent />
+        </I18nProvider>
+    )
+}
+
 export default function ReceivePage() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <ReceivePageContent />
+            <ReceivePageWithProvider />
         </Suspense>
     )
 }

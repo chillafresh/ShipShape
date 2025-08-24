@@ -10,17 +10,19 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { CheckCircle, MonitorSmartphone } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useI18n } from "@/context/i18n-context";
 
 const LINES = [
-    { value: "Line A", label: "Line A - Create Truck" },
-    { value: "Line B", label: "Line B - Find Truck" },
-    { value: "Line C", label: "Line C - Receive Target" },
-    { value: "Line D", label: "Line D - Receive Sam's" },
-    { value: "Line E", label: "Line E - Receive Amazon" },
+    { value: "Line A", labelKey: "lineACreateTruck" },
+    { value: "Line B", labelKey: "lineBFindTruck" },
+    { value: "Line C", labelKey: "lineCReceiveTarget" },
+    { value: "Line D", labelKey: "lineDReceiveSams" },
+    { value: "Line E", labelKey: "lineEReceiveAmazon" },
 ];
 const PROGRAMS = ["Target", "Amazon", "Sam's Club", "Walmart", "Dollar General"];
 
 export default function LineAdminPage() {
+  const { t } = useI18n();
   const [deviceId, setDeviceId] = useState<string>("");
   const [selectedLine, setSelectedLine] = useState<string>("");
   const [defaultProgram, setDefaultProgram] = useState<string>("");
@@ -55,8 +57,8 @@ export default function LineAdminPage() {
     if (!selectedLine || !defaultProgram) {
         toast({
             variant: "destructive",
-            title: "Missing Information",
-            description: "Please select both a line and a default program.",
+            title: t('missingInformation'),
+            description: t('selectLineAndProgram'),
         });
         return;
     }
@@ -64,14 +66,16 @@ export default function LineAdminPage() {
     localStorage.setItem("shipshape_device_program", defaultProgram);
     setSavedSettings({ line: selectedLine, program: defaultProgram });
     setShowSuccess(true);
-    setTimeout(() => {
-      setShowSuccess(false);
-      router.push("/dashboard");
-    }, 2000); // Navigate after 2 seconds to allow user to see the message
+    toast({
+        title: t('settingsSaved'),
+        description: `${t('deviceBoundTo')} ${getLineLabel(selectedLine)}.`,
+    });
+    router.push("/dashboard");
   };
   
   const getLineLabel = (value: string) => {
-    return LINES.find(line => line.value === value)?.label || value;
+    const line = LINES.find(line => line.value === value);
+    return line ? t(line.labelKey as any) : value;
   }
 
   return (
@@ -81,15 +85,15 @@ export default function LineAdminPage() {
         <div className="container max-w-2xl py-8 mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Device/Line Admin</CardTitle>
-              <CardDescription>Bind this device to a line and set its default program.</CardDescription>
+              <CardTitle className="font-headline">{t('deviceLineAdmin')}</CardTitle>
+              <CardDescription>{t('bindDeviceDescription')}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                <div className="p-4 border rounded-lg bg-background">
                     <div className="flex items-center gap-3">
                         <MonitorSmartphone className="text-muted-foreground size-8" />
                         <div>
-                            <Label>Current Device ID</Label>
+                            <Label>{t('currentDeviceID')}</Label>
                             <p className="font-semibold font-code">{deviceId}</p>
                         </div>
                     </div>
@@ -98,32 +102,32 @@ export default function LineAdminPage() {
               {showSuccess && (
                 <Alert variant="default" className="bg-green-100 border-green-300 text-green-800">
                   <CheckCircle className="h-4 w-4 !text-green-800" />
-                  <AlertTitle>Settings Saved!</AlertTitle>
+                  <AlertTitle>{t('settingsSaved')}!</AlertTitle>
                   <AlertDescription>
-                    This device is now bound to {getLineLabel(savedSettings?.line || '')}. Redirecting...
+                    {t('deviceBoundTo')} {getLineLabel(savedSettings?.line || '')}. {t('redirecting')}...
                   </AlertDescription>
                 </Alert>
               )}
 
               <div className="space-y-2">
-                <Label htmlFor="line-select">Select Line</Label>
+                <Label htmlFor="line-select">{t('selectLine')}</Label>
                 <Select value={selectedLine} onValueChange={setSelectedLine}>
                   <SelectTrigger id="line-select">
-                    <SelectValue placeholder="Choose a line..." />
+                    <SelectValue placeholder={t('chooseALine')} />
                   </SelectTrigger>
                   <SelectContent>
                     {LINES.map((line) => (
-                      <SelectItem key={line.value} value={line.value}>{line.label}</SelectItem>
+                      <SelectItem key={line.value} value={line.value}>{t(line.labelKey as any)}</SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="program-select">Default Program for Line</Label>
+                <Label htmlFor="program-select">{t('defaultProgramForLine')}</Label>
                 <Select value={defaultProgram} onValueChange={setDefaultProgram}>
                   <SelectTrigger id="program-select">
-                    <SelectValue placeholder="Choose a program..." />
+                    <SelectValue placeholder={t('chooseAProgram')} />
                   </SelectTrigger>
                   <SelectContent>
                     {PROGRAMS.map((program) => (
@@ -134,7 +138,7 @@ export default function LineAdminPage() {
               </div>
               
               <div className="flex justify-end">
-                <Button onClick={handleSave}>Save Settings</Button>
+                <Button onClick={handleSave}>{t('saveSettings')}</Button>
               </div>
 
             </CardContent>

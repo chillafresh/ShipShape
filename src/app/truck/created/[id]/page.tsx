@@ -1,11 +1,17 @@
+
+"use client";
+
 import AppHeader from "@/components/app-header";
 import Barcode from "@/components/barcode";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
+import { useI18n } from "@/context/i18n-context";
 
 export default function TruckCreatedPage({ params }: { params: { id: string } }) {
+  const { t } = useI18n();
+
   return (
     <div className="flex flex-col min-h-screen">
       <AppHeader />
@@ -15,17 +21,17 @@ export default function TruckCreatedPage({ params }: { params: { id: string } })
             <CardHeader>
                 <div className="flex items-center justify-center gap-2">
                     <CheckCircle2 className="size-8 text-green-600" />
-                    <CardTitle className="text-3xl font-headline">Truck Created</CardTitle>
+                    <CardTitle className="text-3xl font-headline">{t('truckCreated')}</CardTitle>
                 </div>
-              <CardDescription>The new truck is now in the system and ready for receiving.</CardDescription>
+              <CardDescription>{t('truckCreatedDescription')}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col items-center gap-6">
                 <div className="flex flex-col items-center gap-2 p-4 border rounded-lg bg-background">
-                    <p className="text-sm font-medium text-muted-foreground">Truck ID</p>
+                    <p className="text-sm font-medium text-muted-foreground">{t('truckId')}</p>
                     <Barcode value={params.id} />
                 </div>
               <Button asChild>
-                <Link href="/dashboard">Back to Main Menu</Link>
+                <Link href="/dashboard">{t('backToMainMenu')}</Link>
               </Button>
             </CardContent>
           </Card>

@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { FormEvent } from "react";
+import { useI18n } from "@/context/i18n-context";
 
 interface AuthModalProps {
     isOpen: boolean;
@@ -13,6 +14,7 @@ interface AuthModalProps {
 }
 
 export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
+    const { t } = useI18n();
     
     const handleSubmit = (event: FormEvent) => {
         event.preventDefault();
@@ -25,23 +27,23 @@ export default function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-md">
                 <DialogHeader>
-                    <DialogTitle>Admin Authentication</DialogTitle>
+                    <DialogTitle>{t('adminAuthentication')}</DialogTitle>
                     <DialogDescription>
-                        Enter your credentials to disable device lockdown.
+                        {t('enterCredentialsToDisable')}
                     </DialogDescription>
                 </DialogHeader>
                  <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="space-y-2">
-                      <Label htmlFor="admin-email">Email</Label>
+                      <Label htmlFor="admin-email">{t('email')}</Label>
                       <Input id="admin-email" type="email" placeholder="m@example.com" required defaultValue="admin@shipshape.com" />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="admin-password">Password</Label>
+                      <Label htmlFor="admin-password">{t('password')}</Label>
                       <Input id="admin-password" type="password" required defaultValue="password" />
                     </div>
                     <div className="flex justify-end gap-2">
-                        <Button type="button" variant="ghost" onClick={onClose}>Cancel</Button>
-                        <Button type="submit">Authenticate</Button>
+                        <Button type="button" variant="ghost" onClick={onClose}>{t('cancel')}</Button>
+                        <Button type="submit">{t('authenticate')}</Button>
                     </div>
                   </form>
             </DialogContent>

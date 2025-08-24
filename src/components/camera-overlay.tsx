@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Camera, RefreshCw, X } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
+import { useI18n } from "@/context/i18n-context";
 
 interface CameraOverlayProps {
   isOpen: boolean;
@@ -21,6 +22,7 @@ export default function CameraOverlay({ isOpen, onClose, onDone }: CameraOverlay
   const [capturedPhotos, setCapturedPhotos] = useState<string[]>([]);
   const [stream, setStream] = useState<MediaStream | null>(null);
   const { toast } = useToast();
+  const { t } = useI18n();
 
   const startStream = useCallback(async (deviceId?: string) => {
     if (stream) {
@@ -39,12 +41,12 @@ export default function CameraOverlay({ isOpen, onClose, onDone }: CameraOverlay
       console.error("Error accessing camera:", err);
       toast({
         variant: "destructive",
-        title: "Camera Error",
-        description: "Could not access camera. Please check permissions and try again.",
+        title: t('cameraError'),
+        description: t('cameraErrorDescription'),
       });
       onClose();
     }
-  }, [stream, toast, onClose]);
+  }, [stream, toast, onClose, t]);
 
   useEffect(() => {
     const getDevices = async () => {
@@ -116,7 +118,7 @@ export default function CameraOverlay({ isOpen, onClose, onDone }: CameraOverlay
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent className="max-w-4xl">
         <DialogHeader>
-          <DialogTitle className="font-headline">Capture Evidence</DialogTitle>
+          <DialogTitle className="font-headline">{t('captureEvidence')}</DialogTitle>
         </DialogHeader>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="relative col-span-2 aspect-video bg-muted rounded-lg overflow-hidden">
@@ -127,20 +129,20 @@ export default function CameraOverlay({ isOpen, onClose, onDone }: CameraOverlay
             <div className="flex justify-center gap-2">
               {devices.length > 1 &&
                 <Button variant="outline" onClick={handleSwitchCamera}>
-                    <RefreshCw className="mr-2" /> Switch Camera
+                    <RefreshCw className="mr-2" /> {t('switchCamera')}
                 </Button>
               }
               <Button onClick={handleTakePhoto} className="flex-1">
-                <Camera className="mr-2" /> Take Photo
+                <Camera className="mr-2" /> {t('takePhoto')}
               </Button>
             </div>
             <div className="flex-1 p-2 border rounded-lg bg-background min-h-[100px]">
-              <h3 className="mb-2 text-sm font-medium">Captured: {capturedPhotos.length}</h3>
+              <h3 className="mb-2 text-sm font-medium">{t('captured')}: {capturedPhotos.length}</h3>
               {capturedPhotos.length > 0 ? (
                 <div className="grid grid-cols-3 gap-2">
                   {capturedPhotos.map((photo, index) => (
                     <div key={index} className="relative group">
-                      <Image src={photo} alt={`Capture ${index + 1}`} width={100} height={75} className="object-cover rounded" />
+                      <Image src={photo} alt={`${t('capture')} ${index + 1}`} width={100} height={75} className="object-cover rounded" />
                       <Button variant="destructive" size="icon" className="absolute top-1 right-1 h-6 w-6 opacity-0 group-hover:opacity-100" onClick={() => handleRemovePhoto(index)}>
                           <X className="size-4" />
                       </Button>
@@ -148,14 +150,14 @@ export default function CameraOverlay({ isOpen, onClose, onDone }: CameraOverlay
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">No photos taken yet.</p>
+                <p className="text-sm text-muted-foreground">{t('noPhotosTaken')}.</p>
               )}
             </div>
           </div>
         </div>
         <DialogFooter>
-          <Button variant="ghost" onClick={handleClose}>Cancel</Button>
-          <Button onClick={handleDone}>Done</Button>
+          <Button variant="ghost" onClick={handleClose}>{t('cancel')}</Button>
+          <Button onClick={handleDone}>{t('done')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

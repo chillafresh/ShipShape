@@ -8,13 +8,14 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
+import { useI18n } from "@/context/i18n-context";
 
 export default function CreateTruckPage() {
   const router = useRouter();
+  const { t } = useI18n();
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    // In a real app, this would come from the server response
     const newTruckId = `TRUCK${Math.floor(Math.random() * 90000) + 10000}`;
     router.push(`/truck/created/${newTruckId}`);
   };
@@ -26,20 +27,20 @@ export default function CreateTruckPage() {
         <div className="container max-w-2xl py-8 mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Create Truck</CardTitle>
+              <CardTitle className="font-headline">{t('createTruck')}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="vendor">Vendor</Label>
-                    <Input id="vendor" placeholder="e.g., Vendor A" required />
+                    <Label htmlFor="vendor">{t('vendor')}</Label>
+                    <Input id="vendor" placeholder={t('vendorPlaceholder')} required />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="program">Program</Label>
+                    <Label htmlFor="program">{t('program')}</Label>
                      <Select required>
                       <SelectTrigger id="program">
-                        <SelectValue placeholder="Select a program" />
+                        <SelectValue placeholder={t('selectAProgram')} />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="target">Target</SelectItem>
@@ -51,20 +52,20 @@ export default function CreateTruckPage() {
                     </Select>
                   </div>
                    <div className="space-y-2">
-                    <Label htmlFor="site">Site</Label>
-                    <Input id="site" placeholder="e.g., Site 1" required />
+                    <Label htmlFor="site">{t('site')}</Label>
+                    <Input id="site" placeholder={t('sitePlaceholder')} required />
                   </div>
                    <div className="space-y-2">
                     <Label htmlFor="bol">BOL</Label>
-                    <Input id="bol" placeholder="Bill of Lading #" required />
+                    <Input id="bol" placeholder={t('bolPlaceholder')} required />
                   </div>
                    <div className="space-y-2">
                     <Label htmlFor="po">PO</Label>
-                    <Input id="po" placeholder="Purchase Order #" />
+                    <Input id="po" placeholder={t('poPlaceholder')} />
                   </div>
                 </div>
                 <div className="flex justify-end">
-                  <Button type="submit">Create</Button>
+                  <Button type="submit">{t('create')}</Button>
                 </div>
               </form>
             </CardContent>

@@ -1,10 +1,17 @@
+
+"use client";
+
 import AppHeader from "@/components/app-header";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import ReceiveForm from "@/components/receive-form";
 import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { I18nProvider, useI18n } from "@/context/i18n-context";
 
-function ReceiveTruckPageContent({ params, searchParams }: { params: { truckId: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
-  const program = typeof searchParams.program === 'string' ? searchParams.program : "Unknown Program";
+function ReceiveTruckPageContent({ params }: { params: { truckId: string }}) {
+  const { t } = useI18n();
+  const searchParams = useSearchParams();
+  const program = searchParams.get("program") || t('unknownProgram');
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -13,9 +20,9 @@ function ReceiveTruckPageContent({ params, searchParams }: { params: { truckId: 
         <div className="container max-w-3xl py-8 mx-auto">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Receive ({program})</CardTitle>
+              <CardTitle className="font-headline">{t('receive')} ({program})</CardTitle>
               <CardDescription>
-                Truck ID: <span className="font-semibold font-code">{params.truckId}</span>
+                {t('truckId')}: <span className="font-semibold font-code">{params.truckId}</span>
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -29,10 +36,18 @@ function ReceiveTruckPageContent({ params, searchParams }: { params: { truckId: 
 }
 
 
-export default function ReceiveTruckPage({ params, searchParams }: { params: { truckId: string }, searchParams: { [key: string]: string | string[] | undefined } }) {
+function ReceiveTruckPageWithProvider({ params }: { params: { truckId: string } }) {
+    return (
+        <I18nProvider>
+            <ReceiveTruckPageContent params={params} />
+        </I18nProvider>
+    )
+}
+
+export default function ReceiveTruckPage({ params }: { params: { truckId: string } }) {
     return (
         <Suspense fallback={<div>Loading...</div>}>
-            <ReceiveTruckPageContent params={params} searchParams={searchParams} />
+            <ReceiveTruckPageWithProvider params={params} />
         </Suspense>
     )
 }

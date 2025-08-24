@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -7,14 +8,14 @@ import { Label } from "@/components/ui/label";
 import AppLogo from "@/components/app-logo";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
+import { I18nProvider, useI18n } from "@/context/i18n-context";
 
-export default function AuthPage() {
+function AuthPageContent() {
   const router = useRouter();
+  const { t } = useI18n();
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    // In a real app, you would handle authentication here.
-    // For this prototype, we'll navigate directly to the dashboard.
     router.push("/dashboard");
   };
 
@@ -25,25 +26,33 @@ export default function AuthPage() {
           <div className="flex justify-center mb-4">
             <AppLogo />
           </div>
-          <CardTitle className="text-2xl font-headline">Sign in to ShipShape</CardTitle>
-          <CardDescription>Enter your credentials to access your account</CardDescription>
+          <CardTitle className="text-2xl font-headline">{t('signInToShipShape')}</CardTitle>
+          <CardDescription>{t('enterCredentials')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('email')}</Label>
               <Input id="email" type="email" placeholder="m@example.com" required defaultValue="worker@shipshape.com" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('password')}</Label>
               <Input id="password" type="password" required defaultValue="password" />
             </div>
             <Button type="submit" className="w-full">
-              Login
+              {t('login')}
             </Button>
           </form>
         </CardContent>
       </Card>
     </main>
+  );
+}
+
+export default function AuthPage() {
+  return (
+    <I18nProvider>
+      <AuthPageContent />
+    </I18nProvider>
   );
 }
