@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import AppHeader from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -26,6 +27,7 @@ export default function LineAdminPage() {
   const [savedSettings, setSavedSettings] = useState<{ line: string; program: string } | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     // Generate a pseudo-unique ID for the device/browser session.
@@ -62,7 +64,10 @@ export default function LineAdminPage() {
     localStorage.setItem("shipshape_device_program", defaultProgram);
     setSavedSettings({ line: selectedLine, program: defaultProgram });
     setShowSuccess(true);
-    setTimeout(() => setShowSuccess(false), 3000);
+    setTimeout(() => {
+      setShowSuccess(false);
+      router.push("/dashboard");
+    }, 2000); // Navigate after 2 seconds to allow user to see the message
   };
   
   const getLineLabel = (value: string) => {
@@ -95,7 +100,7 @@ export default function LineAdminPage() {
                   <CheckCircle className="h-4 w-4 !text-green-800" />
                   <AlertTitle>Settings Saved!</AlertTitle>
                   <AlertDescription>
-                    This device is now bound to {getLineLabel(savedSettings?.line || '')} with default program {savedSettings?.program}.
+                    This device is now bound to {getLineLabel(savedSettings?.line || '')}. Redirecting...
                   </AlertDescription>
                 </Alert>
               )}
